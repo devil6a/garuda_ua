@@ -80,6 +80,7 @@ replacements = [
     (r"Refreshing mirrorlists using rate-mirrors, please be patient\.\.", "Оновлення списку дзеркал через rate-mirrors, зачекайте.."),
     (r"Updating mirrorlist\.\.\.", "Оновлення списку дзеркал..."),
     (r"Failed to update mirrorlist", "Не вдалося оновити список дзеркал"),
+    (r"New mirrorlist does not contain enough mirrors\. Skipping mirrorlist update\.", "Новий список дзеркал містить недостатньо дзеркал. Пропуск оновлення списку."),
     (r"\(The Arch Linux project's mirrorlist service is affected by DDoS attacks\. The first connection from your device's IP address may fail\. This can be safely ignored\.\)", "(Сервіс списку дзеркал Arch Linux зазнає DDoS-атак. Перше з'єднання з IP-адреси вашого пристрою може завершитися невдачею. Це можна безпечно проігнорувати.)"),
     (r"Error: failed to connect to", "Помилка: не вдалося підключитися до"),
     (r"error sending request for url", "помилка надсилання запиту для адреси"),
