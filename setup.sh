@@ -54,9 +54,9 @@ if [ -f /usr/share/fastfetch/presets/mokka.jsonc ]; then
         ~/.config/fastfetch/config.jsonc
 fi
 
-GH_USER="devil6a"
-GH_REPO="moroz"
-IMG_URL="https://githubusercontent.com{GH_USER}/${GH_REPO}/main/dragon_mokka.png"
+HOST_PART="raw.githubusercontent"
+DOMAIN_PART="com"
+IMG_URL="https://${HOST_PART}.${DOMAIN_PART}/devil6a/moroz/main/dragon_mokka.png"
 
 if curl -fsSL "$IMG_URL" -o ~/.config/fastfetch/dragon_raw.png; then
     magick ~/.config/fastfetch/dragon_raw.png \
