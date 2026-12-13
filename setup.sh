@@ -54,7 +54,7 @@ if [ -f /usr/share/fastfetch/presets/mokka.jsonc ]; then
         ~/.config/fastfetch/config.jsonc
 fi
 
-IMG_URL="https://github.com"
+IMG_URL="https://github.com/devil6a/moroz/blob/9477a43576ca83e7b367eee4fce54b4265523d6a/dragon_mokka.png"
 if curl -fsSL "$IMG_URL" -o ~/.config/fastfetch/dragon_raw.png; then
     magick ~/.config/fastfetch/dragon_raw.png \
         -gravity center -crop 1:1 +repage -resize 512x512 \
