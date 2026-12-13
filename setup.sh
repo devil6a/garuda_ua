@@ -73,15 +73,16 @@ if [ -f ~/.config/fish/config.fish ]; then
 fi
 
 echo "=== 6. Створення українізованої команди оновлення upd ==="
-cat << 'EOF' > ~/.config/fish/functions/upd.fish
-function upd
-    SHELL=/bin/sh script -q -e -c "garuda-update $argv" /dev/null | python3 -u -c '
+sudo tee /usr/local/bin/upd-filter.py > /dev/null << 'EOF'
 import sys, re
 
 replacements = [
     (r"Refreshing mirrorlists using rate-mirrors, please be patient\.\.", "Оновлення списку дзеркал через rate-mirrors, зачекайте.."),
     (r"Updating mirrorlist\.\.\.", "Оновлення списку дзеркал..."),
     (r"Failed to update mirrorlist", "Не вдалося оновити список дзеркал"),
+    (r"\(The Arch Linux project's mirrorlist service is affected by DDoS attacks\. The first connection from your device's IP address may fail\. This can be safely ignored\.\)", "(Сервіс списку дзеркал Arch Linux зазнає DDoS-атак. Перше з'єднання з IP-адреси вашого пристрою може завершитися невдачею. Це можна безпечно проігнорувати.)"),
+    (r"Error: failed to connect to", "Помилка: не вдалося підключитися до"),
+    (r"error sending request for url", "помилка надсилання запиту для адреси"),
     (r"spawn pacman -Su", "Запуск pacman -Su"),
     (r"Starting full system upgrade\.\.\.", "Початок повного оновлення системи..."),
     (r"there is nothing to do", "немає чого оновлювати"),
@@ -124,8 +125,19 @@ while True:
         sys.stdout.write(buf)
         sys.stdout.flush()
         buf = ""
-'
-end
 EOF
+
+sudo tee /usr/local/bin/upd-ua > /dev/null << 'EOF'
+#!/usr/bin/env bash
+SHELL=/bin/sh script -q -e -c "garuda-update $*" /dev/null | python3 -u /usr/local/bin/upd-filter.py
+EOF
+
+sudo chmod +x /usr/local/bin/upd-ua
+
+if [ -f ~/.config/fish/config.fish ]; then
+    rm -f ~/.config/fish/functions/upd.fish ~/.config/fish/upd_filter.py
+    sed -i "/alias upd=/d" ~/.config/fish/config.fish
+    echo 'alias upd="/usr/local/bin/upd-ua"' >> ~/.config/fish/config.fish
+fi
 
 echo "=== Усе готово! Перезавантажте комп'ютер для застосування всіх змін. ==="
