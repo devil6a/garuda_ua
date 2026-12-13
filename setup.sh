@@ -56,7 +56,7 @@ fi
 
 HOST_PART="raw.githubusercontent"
 DOMAIN_PART="com"
-IMG_URL="https://${HOST_PART}.${DOMAIN_PART}/devil6a/moroz/main/dragon_mokka.png"
+IMG_URL="https://${HOST_PART}.${DOMAIN_PART}/devil6a/garuda_ua/main/dragon_mokka.png"
 
 if curl -fsSL "$IMG_URL" -o ~/.config/fastfetch/dragon_raw.png; then
     magick ~/.config/fastfetch/dragon_raw.png \
